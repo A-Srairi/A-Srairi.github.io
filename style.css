@@ -1,0 +1,60 @@
+/* Plain and readable: content and clarity first. */
+:root {
+  --ink: #1d2126;
+  --muted: #5b636d;
+  --line: #d9dde2;
+  --accent: #00a6d6; /* a TU Delft-ish cyan for links */
+  --bg: #ffffff;
+  --head: #f4f6f8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.top, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+.top { padding-top: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+.sub { margin: 0.35rem 0 0.6rem; color: var(--muted); }
+.links { margin: 0 0 1rem; font-size: 0.95rem; }
+a { color: #0076a8; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.95rem; }
+.toc a { text-decoration: none; font-weight: 600; }
+section { padding: 1.6rem 0 0.4rem; }
+h2 { font-size: 1.35rem; margin: 0 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--ink); }
+.profile { display: grid; grid-template-columns: 10rem 1fr; gap: 0.45rem 1rem; margin: 0; }
+.profile dt { font-weight: 600; }
+.profile dd { margin: 0; }
+#motivation p { max-width: 46rem; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; border: 1px solid var(--line); }
+th { background: var(--head); font-weight: 600; }
+td:first-child { font-weight: 600; width: 24%; }
+td:last-child { width: 24%; }
+td.confirm { background: #fff4d6; }
+footer { margin-top: 2rem; padding-top: 1rem; padding-bottom: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .profile { grid-template-columns: 1fr; gap: 0.1rem; }
+  .profile dd { margin-bottom: 0.6rem; }
+  td:first-child, td:last-child { width: auto; }
+}
+@media print {
+  .toc { display: none; }
+  a { color: inherit; }
+  section { break-inside: avoid-page; }
+}
+/* Phones: each table row becomes a small card, labelled with its column names. */
+@media (max-width: 640px) {
+  table, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 0.8rem; overflow: hidden; }
+  td { border: 0; border-bottom: 1px solid var(--line); padding: 0.5rem 0.75rem; }
+  td:last-child { border-bottom: 0; }
+  td:first-child { background: var(--head); }
+  td::before { content: attr(data-label); display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+}
